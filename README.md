@@ -36,6 +36,8 @@ CANA includes compiled C extensions. On Windows, installing CANA requires a C/C+
 
 See the [Cython documentation](https://cython.readthedocs.io/en/latest/src/userguide/faq.html#building-cython-code-on-windows) for additional information about compiling Python extensions on Windows.
 
+Maintainers: see [RELEASING.md](RELEASING.md) for CI, TestPyPI, and PyPI.
+
 Docs:
 -------
 
@@ -102,6 +104,7 @@ Changelog
 ---------
 
 Master
+- Add Python 3.14 support (schematodes>=1.0.2 from PyPI)
 - `BooleanFunction`: store and convert among `bit_lut`, one-/two-symbol schemata, and positional expressions; build `BooleanNode` from any of them
 - High-`k` support: dense-LUT / coverage guardrails; sampled redundancy, activities, sensitivity, and bias
 - Expression → primes (Quine–McCluskey, PySAT Primer-B / unate shortcuts)
