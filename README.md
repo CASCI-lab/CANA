@@ -30,14 +30,6 @@ Installation:
     pip install git+https://github.com/CASCI-lab/CANA
 ```
 
-**Python 3.14 (temporary)** — until schematodes 1.0.2 is on PyPI, include TestPyPI when installing:
-```
-    pip install --extra-index-url https://test.pypi.org/simple/ cana
-```
-# or for a local checkout:
-#   pip install --extra-index-url https://test.pypi.org/simple/ .
-
-
 ### Windows
 
 CANA includes compiled C extensions. On Windows, installing CANA requires a C/C++ compiler. If you do not already have one installed, install the **Microsoft C++ Build Tools** with the **Desktop development with C++** workload selected.
@@ -110,7 +102,7 @@ Changelog
 ---------
 
 Master
-- Add Python 3.14 support (schematodes 1.0.2; temporarily resolve from TestPyPI until published to PyPI)
+- Add Python 3.14 support (schematodes>=1.0.2 from PyPI)
 - `BooleanFunction`: store and convert among `bit_lut`, one-/two-symbol schemata, and positional expressions; build `BooleanNode` from any of them
 - High-`k` support: dense-LUT / coverage guardrails; sampled redundancy, activities, sensitivity, and bias
 - Expression → primes (Quine–McCluskey, PySAT Primer-B / unate shortcuts)

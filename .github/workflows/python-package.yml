@@ -36,10 +36,7 @@ jobs:
 #         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
     - name: Install cana
       run: |
-        # Temporary: schematodes 1.0.2 (Python 3.14) is on TestPyPI until the real PyPI release.
-        python -m pip install \
-          --extra-index-url https://test.pypi.org/simple/ \
-          .
+        python -m pip install .
     - name: Clean up source
       run: |
         mkdir src/
