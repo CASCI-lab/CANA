@@ -67,6 +67,10 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools_scm]
 
+[tool.cibuildwheel]
+build = "cp310-* cp311-* cp312-* cp313-* cp314-*"
+skip = "pp* *-musllinux_*"
+
 [tool.setuptools]
 ext-modules = [
     {name = "cana.cutils", sources = ["cana/cutils.c"]},

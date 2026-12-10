@@ -36,6 +36,8 @@ CANA includes compiled C extensions. On Windows, installing CANA requires a C/C+
 
 See the [Cython documentation](https://cython.readthedocs.io/en/latest/src/userguide/faq.html#building-cython-code-on-windows) for additional information about compiling Python extensions on Windows.
 
+Maintainers: see [RELEASING.md](RELEASING.md) for CI, TestPyPI, and PyPI.
+
 Docs:
 -------
 
