@@ -3,7 +3,8 @@
 #
 # Load the Rheumatoid Arthritis multi-cellular model (853 nodes) and build
 # the network DCM (same steps as ``BooleanNetwork.dynamics_canalization_map``).
-# Report wall time for load and DCM stages (per-node CM, compose, simplify).
+# Report wall time for load and DCM stages (per-node CM, per-node simplify,
+# compose, post-compose simplify).
 #
 # Output tees to ``high_symmetry/logs/bbm_243_dcm_build.log``.
 
@@ -108,10 +109,19 @@ def main() -> int:
 
         t0 = time.perf_counter()
         CMs = []
+        t_per_node_simplify = 0.0
         for node in N.nodes:
             if N.keep_constants or not node.constant:
-                CMs.append(node.canalizing_map(builder=BUILDER))
+                cm = node.canalizing_map(builder=BUILDER)
+                if SIMPLIFY:
+                    t_s0 = time.perf_counter()
+                    simplify_canalizing_map(
+                        cm, copy=False, remove_isolates=False
+                    )
+                    t_per_node_simplify += time.perf_counter() - t_s0
+                CMs.append(cm)
         t_cm = time.perf_counter() - t0
+        t_cm_build = t_cm - t_per_node_simplify
 
         t0 = time.perf_counter()
         DCM = nx.compose_all(CMs)
@@ -120,17 +130,17 @@ def main() -> int:
         n_pre = DCM.number_of_nodes()
         e_pre = DCM.number_of_edges()
 
-        t_simplify = 0.0
+        t_post_simplify = 0.0
         if SIMPLIFY:
             t0 = time.perf_counter()
             simplify_canalizing_map(
                 DCM, copy=False, remove_isolates=REMOVE_ISOLATES
             )
-            t_simplify = time.perf_counter() - t0
+            t_post_simplify = time.perf_counter() - t0
         elif REMOVE_ISOLATES:
             t0 = time.perf_counter()
             DCM.remove_nodes_from(list(nx.isolates(DCM)))
-            t_simplify = time.perf_counter() - t0
+            t_post_simplify = time.perf_counter() - t0
 
         t_dcm = time.perf_counter() - t_dcm0
         n_nodes = DCM.number_of_nodes()
@@ -141,16 +151,27 @@ def main() -> int:
             f"nodes={n_nodes} edges={n_edges} name={DCM.name!r}"
         )
         log.info(
-            f"  stage per_node_cm={t_cm:.3f}s  "
+            f"  stage per_node_cm={t_cm_build:.3f}s  "
             f"(two-symbol schemata + CM graph build)"
         )
+        if SIMPLIFY:
+            pct = (
+                f"  ({100.0 * t_per_node_simplify / t_dcm:.1f}% of DCM time)"
+                if t_dcm > 0
+                else ""
+            )
+            log.info(f"  stage per_node_simplify={t_per_node_simplify:.3f}s{pct}")
         log.info(
             f"  stage compose={t_compose:.3f}s  "
-            f"pre_simplify nodes={n_pre} edges={e_pre}"
+            f"pre_post_simplify nodes={n_pre} edges={e_pre}"
         )
-        simp_label = "simplify" if SIMPLIFY else "remove_isolates"
-        pct = f"  ({100.0 * t_simplify / t_dcm:.1f}% of DCM time)" if t_dcm > 0 else ""
-        log.info(f"  stage {simp_label}={t_simplify:.3f}s{pct}")
+        post_label = "post_simplify" if SIMPLIFY else "remove_isolates"
+        pct = (
+            f"  ({100.0 * t_post_simplify / t_dcm:.1f}% of DCM time)"
+            if t_dcm > 0
+            else ""
+        )
+        log.info(f"  stage {post_label}={t_post_simplify:.3f}s{pct}")
         log.info(
             f"total_wall={t_load + t_dcm:.3f}s  "
             f"(load={t_load:.3f}s + dcm={t_dcm:.3f}s)"

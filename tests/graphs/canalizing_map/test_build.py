@@ -412,11 +412,11 @@ class TestDynamicsCanalizationMap:
         assert orphan in kept
         assert orphan not in stripped
 
-    def test_remove_isolates_forwarded_to_simplify(self, monkeypatch):
-        seen = {}
+    def test_remove_isolates_forwarded_to_post_simplify(self, monkeypatch):
+        calls = []
 
         def fake_simplify(cm, *, copy=True, remove_isolates=True):
-            seen["remove_isolates"] = remove_isolates
+            calls.append(remove_isolates)
             return cm
 
         monkeypatch.setattr(
@@ -424,7 +424,43 @@ class TestDynamicsCanalizationMap:
         )
         N = BooleanNetwork.from_string_booleannet(TINY_DCM_BNET)
         N.dynamics_canalization_map(simplify=True, remove_isolates=False)
-        assert seen["remove_isolates"] is False
+        assert calls[-1] is False
+
+    @pytest.mark.parametrize("builder", ["legacy", "canonical"])
+    def test_simplify_matches_manual_per_node_then_compose(self, builder):
+        N = BooleanNetwork.from_string_booleannet(TINY_DCM_BNET)
+        via_net = N.dynamics_canalization_map(
+            simplify=True, builder=builder, remove_isolates=True
+        )
+        cms = []
+        for n in N.nodes:
+            if N.keep_constants or not n.constant:
+                cm = n.canalizing_map(builder=builder)
+                simplify_canalizing_map(cm, copy=False, remove_isolates=False)
+                cms.append(cm)
+        manual = nx.compose_all(cms)
+        simplify_canalizing_map(manual, copy=False, remove_isolates=True)
+        assert _graphs_equal_ignore_name(via_net, manual)
+
+    def test_simplify_calls_per_node_then_compose(self, monkeypatch):
+        calls = []
+
+        def fake_simplify(cm, *, copy=True, remove_isolates=True):
+            calls.append({"remove_isolates": remove_isolates, "copy": copy})
+            return cm
+
+        monkeypatch.setattr(
+            "cana.boolean_network.simplify_canalizing_map", fake_simplify
+        )
+        N = BooleanNetwork.from_string_booleannet(TINY_DCM_BNET)
+        n_included = sum(
+            1 for n in N.nodes if N.keep_constants or not n.constant
+        )
+        N.dynamics_canalization_map(simplify=True, remove_isolates=True)
+        assert len(calls) == n_included + 1
+        assert all(c["remove_isolates"] is False for c in calls[:-1])
+        assert all(c["copy"] is False for c in calls)
+        assert calls[-1]["remove_isolates"] is True
 
 
 class TestSimplifyCanalizingMap:
