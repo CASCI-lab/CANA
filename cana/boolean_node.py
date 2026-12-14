@@ -176,6 +176,16 @@ class BooleanNode(object):
         return node_id, name, inputs, state
 
     @classmethod
+    def from_output_list(cls, outputs=list(), *args, **kwargs):
+        """Deprecated alias of :meth:`from_bit_lut` (PyPI 1.0.0 name)."""
+        warnings.warn(
+            "BooleanNode.from_output_list is deprecated; use from_bit_lut.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return cls.from_bit_lut(outputs, *args, **kwargs)
+
+    @classmethod
     def from_bit_lut(cls, lut=None, *args, **kwargs):
         """Instantiate a Boolean Node from a dense LUT (sequence or ``BitLut``).
 

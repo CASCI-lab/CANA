@@ -53,6 +53,35 @@ from cana.graphs.interaction_graph import build_interaction_graph
 from cana.utils import flip_binstate_bit_set
 
 
+def _nodes_from_logic(logic):
+    """Convert a PyPI 1.0.0 ``logic`` dict into a dense ``list[BooleanNode]``.
+
+    Expected schema (keys ``0 .. N-1``)::
+
+        {i: {"name": str, "in": list[int], "out": sequence}}
+
+    ``in`` holds input **node ids** (as produced by the old
+    ``from_string_boolean`` / ``from_dict`` path).
+    """
+    from cana.boolean_node import BooleanNode
+
+    n = len(logic)
+    nodes = []
+    for i in range(n):
+        entry = logic[i]
+        inputs = list(entry["in"])
+        nodes.append(
+            BooleanNode(
+                id=i,
+                name=entry["name"],
+                k=len(inputs),
+                inputs=inputs,
+                outputs=entry["out"],
+            )
+        )
+    return nodes
+
+
 class BooleanNetwork:
     """A Boolean network whose hub is a dense ``list[BooleanNode]``.
 
@@ -126,6 +155,24 @@ class BooleanNetwork:
             )
             kwargs.pop("constants", None)
             kwargs.pop("Nconstants", None)
+
+        # PyPI 1.0.0 hub was a ``logic`` dict; accept as a keyword-only shim.
+        # Positional third argument is still ``nodes=`` (not ``logic``).
+        logic = kwargs.pop("logic", None)
+        if logic is not None:
+            warnings.warn(
+                "BooleanNetwork(..., logic=...) is deprecated; "
+                "build a list[BooleanNode] and use BooleanNetwork.from_nodes "
+                "or pass nodes=. (Keyword logic= only; a positional third "
+                "argument is interpreted as nodes=.)",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            if nodes is not None:
+                raise ValueError(
+                    "Pass only one of nodes= or logic= to BooleanNetwork()"
+                )
+            nodes = _nodes_from_logic(logic)
 
         self.name = name  # Name of the Network
         self.nodes = list(nodes) if nodes is not None else []
@@ -212,6 +259,35 @@ class BooleanNetwork:
         """Number of functionally constant nodes."""
         return sum(1 for node in self.nodes if node.constant)
 
+    @property
+    def logic(self):
+        """Deprecated PyPI 1.0.0 hub dict reconstructed from ``self.nodes``.
+
+        Schema: ``{i: {"name": str, "in": list[int], "out": list[int]}}``.
+        Requires a materializable dense LUT on every node.
+        """
+        warnings.warn(
+            "BooleanNetwork.logic is deprecated; use self.nodes "
+            "(list[BooleanNode]) as the hub.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        out = {}
+        for i, node in enumerate(self.nodes):
+            try:
+                lut = list(node.function.to_list())
+            except Exception as exc:
+                raise ValueError(
+                    "Cannot rebuild logic[{0}]: node {1!r} has no "
+                    "materializable dense LUT ({2}).".format(i, node.name, exc)
+                )
+            out[i] = {
+                "name": node.name,
+                "in": list(node.inputs),
+                "out": lut,
+            }
+        return out
+
     def __str__(self):
         node_names = [node.name for node in self.nodes]
         return (
@@ -253,6 +329,25 @@ class BooleanNetwork:
             nodes=nodes,
             Nnodes=len(nodes),
             keep_constants=keep_constants,
+        )
+
+    @classmethod
+    def from_dict(self, logic, keep_constants=True, **kwargs):
+        """Deprecated alias: build from a PyPI 1.0.0 ``logic`` dict.
+
+        Prefer :meth:`from_nodes`.  See :func:`_nodes_from_logic` for the
+        expected schema.
+        """
+        warnings.warn(
+            "BooleanNetwork.from_dict is deprecated; convert the logic dict "
+            "to list[BooleanNode] and use from_nodes.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return self.from_nodes(
+            _nodes_from_logic(logic),
+            keep_constants=keep_constants,
+            **kwargs
         )
 
     @classmethod
@@ -327,6 +422,19 @@ class BooleanNetwork:
         """
         return self.from_string(
             string, type="booleannet", keep_constants=keep_constants, **kwargs
+        )
+
+    @classmethod
+    def from_string_boolean(self, string, keep_constants=True, **kwargs):
+        """Deprecated alias of :meth:`from_string_booleannet` (PyPI 1.0.0 name)."""
+        warnings.warn(
+            "BooleanNetwork.from_string_boolean is deprecated; "
+            "use from_string_booleannet or from_string(..., type='booleannet').",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return self.from_string_booleannet(
+            string, keep_constants=keep_constants, **kwargs
         )
 
     @classmethod
