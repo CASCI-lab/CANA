@@ -14,7 +14,7 @@ from high_symmetry.paths import ensure_cana_on_path
 
 ensure_cana_on_path()
 
-import cana.canalization.boolean_canalization as BC  # noqa: E402
+from cana.canalization.two_symbol import find_two_symbols_v2  # noqa: E402
 
 
 def _pure_or_pis(k: int) -> list[str]:
@@ -111,7 +111,8 @@ def test_or_with_shared_not():
 def test_matches_find_two_symbols_v2_pure_or(k):
     pis = _pure_or_pis(k)
     bypass = try_full_orbit_two_symbol(pis)
-    legacy = BC.find_two_symbols_v2(k=k, prime_implicants=pis)
+    # Schemer-only path (bypass disabled) for equality with the shortcut
+    legacy = find_two_symbols_v2(k=k, prime_implicants=pis, use_full_orbit=False)
     assert bypass is not None
     assert _normalize_ts(bypass) == _normalize_ts(legacy)
 
@@ -119,7 +120,7 @@ def test_matches_find_two_symbols_v2_pure_or(k):
 def test_matches_find_two_symbols_v2_shared_suffix():
     pis = ["122000", "212000", "221000"]
     bypass = try_full_orbit_two_symbol(pis)
-    legacy = BC.find_two_symbols_v2(k=6, prime_implicants=pis)
+    legacy = find_two_symbols_v2(k=6, prime_implicants=pis, use_full_orbit=False)
     assert _normalize_ts(bypass) == _normalize_ts(legacy)
 
 

@@ -37,7 +37,7 @@ from high_symmetry.paths import (
 
 ensure_cana_on_path()
 
-from cana.canalization import boolean_canalization as BC  # noqa: E402
+from cana.canalization.two_symbol import find_two_symbols_v2  # noqa: E402
 from cana.function_outputs.expression import positional_names  # noqa: E402
 from cana.function_outputs.one_symbol import primes_to_one_symbol  # noqa: E402
 from cana.primes.cascade import on_off_primes_from_expression  # noqa: E402
@@ -167,7 +167,9 @@ for model_name, target, expr in iter_bnet_rules(models_root):
         by_k_hits[k] += 1
 
         t1 = time.perf_counter()
-        legacy = BC.find_two_symbols_v2(k=k, prime_implicants=pis)
+        legacy = find_two_symbols_v2(
+            k=k, prime_implicants=pis, use_full_orbit=False
+        )
         t_schemer = time.perf_counter() - t1
 
         matched = normalize_ts(bypass) == normalize_ts(legacy)

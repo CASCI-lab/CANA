@@ -6,6 +6,7 @@
 #
 from cana.canalization.boolean_canalization import *
 from cana.canalization.cboolean_canalization import *
+from cana.canalization.two_symbol import find_two_symbols_v2
 from cana.cutils import outputs_to_binstates_of_given_type
 from helper import *
 

@@ -2,11 +2,12 @@
 """Polarity-aware wrapper around the full free-orbit two-symbol shortcut."""
 from __future__ import annotations
 
-from typing import Any, Dict, Iterable, Optional, Sequence, Tuple, Union
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 
-from high_symmetry.full_orbit import TwoSymbolList, try_full_orbit_two_symbol
+from high_symmetry.full_orbit import try_full_orbit_two_symbol
 
 PiLike = Union[str, Sequence[int]]
+TwoSymbolList = List
 
 __all__ = ["try_two_symbols_bypass"]
 
@@ -29,14 +30,14 @@ def try_two_symbols_bypass(
 
     # Empty cover is a successful trivial bypass ([]), not a miss.
     if not raw0:
-        ts0: Optional[TwoSymbolList] = []
+        ts0: Optional[List] = []
         off_hit = True
     else:
         ts0 = try_full_orbit_two_symbol(raw0)
         off_hit = ts0 is not None
 
     if not raw1:
-        ts1: Optional[TwoSymbolList] = []
+        ts1: Optional[List] = []
         on_hit = True
     else:
         ts1 = try_full_orbit_two_symbol(raw1)

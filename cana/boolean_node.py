@@ -25,9 +25,9 @@ from statistics import mean
 import numpy as np
 import pandas as pd
 
-import cana.canalization.boolean_canalization as BCanalization
 import cana.canalization.cboolean_canalization as cBCanalization
 from cana.canalization.canalizing_map import build_canalizing_map
+from cana.canalization.two_symbol import computes_ts_coverage
 import cana.function_properties.bias as bias
 import cana.function_properties.redundancy as redundancy
 import cana.function_properties.sampling as sampling
@@ -683,7 +683,7 @@ class BooleanNode(object):
         _refuse_coverage_k(self.k, kind="ts_coverage")
         self.function.get_two_symbol_schemata()
         if self._ts_coverage is None:
-            self._ts_coverage = BCanalization.computes_ts_coverage(
+            self._ts_coverage = computes_ts_coverage(
                 self.k, self.function, self._two_symbols
             )
         return self._ts_coverage
