@@ -176,7 +176,7 @@ def on_off_primes_from_expression(
         )
     except ValueError as exc:
         msg = str(exc)
-        if "prime count exceeded" in msg or "MAX_PRIMER_PRIMES" in msg:
+        if "prime count exceeded" in msg or "MAX_PRIMES" in msg:
             return PrimesResult(
                 status="too_many",
                 method="primer",

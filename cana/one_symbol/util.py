@@ -1,10 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Shared helpers for expression→prime conversion (nesting, pysat).
-
-Named-cube ↔ one-symbol adapters live on
-:mod:`cana.function_outputs.one_symbol` and are re-exported here for
-backward compatibility.
-"""
+"""Shared helpers for expression→prime conversion (nesting, pysat)."""
 from __future__ import annotations
 
 import re
@@ -12,10 +7,6 @@ import sys
 from typing import Dict, List, Optional, Tuple
 
 from cana.function_outputs.expression import normalize_operators
-from cana.function_outputs.one_symbol import (
-    one_symbol_to_primes,
-    primes_to_one_symbol,
-)
 
 __all__ = [
     "PrimeDict",
@@ -26,8 +17,6 @@ __all__ = [
     "paren_nesting_depth",
     "refuse_extreme_nesting",
     "expr_to_pysat_formula",
-    "primes_to_one_symbol",
-    "one_symbol_to_primes",
 ]
 
 PrimeDict = Dict[str, bool]

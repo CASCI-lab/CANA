@@ -17,8 +17,7 @@ intervals resample contributions from a preserved
 re-matching primes.
 
 Shared sampling / bootstrap plumbing lives in
-:mod:`~cana.function_properties.sampling` and is re-exported here for
-backwards compatibility.
+:mod:`~cana.function_properties.sampling`.
 """
 from __future__ import annotations
 
@@ -49,9 +48,9 @@ from cana.function_properties.sampling import (
     _looks_like_pi_coverage,
     _pack_coverage_result,
     _percentile_ci,
-    _redundancy_mode,  # noqa: F401  — BooleanNode / back-compat
+    _coverage_mode,  # noqa: F401  — BooleanNode
     _resolve_sampled,
-    _warn_if_sampled,  # noqa: F401  — BooleanNode / back-compat
+    _warn_if_sampled,  # noqa: F401  — BooleanNode
     covering_primes,
     covering_primes_with_polarity,
     pi_covers,
@@ -82,9 +81,6 @@ __all__ = [
 ]
 
 Operator = Callable[[Sequence[float]], float]
-
-# Re-export private helpers still used by BooleanNode / sibling measures.
-_pack_redundancy_result = _pack_coverage_result
 
 
 def input_redundancy_from_coverage(

@@ -34,13 +34,13 @@ ensure_cana_on_path()
 from cana.function_outputs.bit_lut import MAX_DENSE_LUT_K  # noqa: E402
 from cana.function_outputs.expression import normalize_operators  # noqa: E402
 from cana.one_symbol.primer import primer_on_off_primes as _primer_core  # noqa: E402
-from cana.one_symbol.util import MAX_PRIMES as MAX_PRIMER_PRIMES  # noqa: E402
+from cana.one_symbol.util import MAX_PRIMES  # noqa: E402
 
 __all__ = [
     "DEFAULT_TIMEOUT_S",
     "EXPLORATION_TIMEOUT_S",
     "MAX_DENSE_LUT_K",
-    "MAX_PRIMER_PRIMES",
+    "MAX_PRIMES",
     "MAX_PRIMER_PAREN_DEPTH",
     "MAX_PYEDA_PAREN_DEPTH",
     "qm_on_off_primes",
@@ -202,7 +202,7 @@ def complete_sum_on_off_primes(
 
 
 def _primer_on_off_primes_inprocess(
-    expr: str, max_primes: int = MAX_PRIMER_PRIMES
+    expr: str, max_primes: int = MAX_PRIMES
 ) -> OnOffPrimes:
     """In-process Primer-B via :func:`cana.one_symbol.primer.primer_on_off_primes`."""
     return _primer_core(expr, max_primes=max_primes)
@@ -223,7 +223,7 @@ def primer_on_off_primes(
     expr: str,
     *,
     timeout_s: float = DEFAULT_TIMEOUT_S,
-    max_primes: int = MAX_PRIMER_PRIMES,
+    max_primes: int = MAX_PRIMES,
 ) -> OnOffPrimes:
     """Exact ON/OFF primes via PySAT Primer-B, with optional wall-clock kill.
 

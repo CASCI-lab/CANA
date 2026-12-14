@@ -7,11 +7,11 @@ import pytest
 from cana.nodes_builder import named_expression_to_detached_rule
 from cana.one_symbol.primer import (
     MAX_PRIMER_PAREN_DEPTH,
-    MAX_PRIMER_PRIMES,
+    MAX_PRIMES,
     primer_on_off_primes,
 )
 from cana.function_outputs.bit_lut import MAX_DENSE_LUT_K
-from cana.one_symbol.util import one_symbol_to_primes
+from cana.function_outputs.one_symbol import one_symbol_to_primes
 
 
 def _freeze(prime_list) -> frozenset:
@@ -43,7 +43,7 @@ _CASES = [
 
 def test_structural_guard_constants():
     assert MAX_DENSE_LUT_K == 20
-    assert MAX_PRIMER_PRIMES == 1_000_000
+    assert MAX_PRIMES == 1_000_000
     assert MAX_PRIMER_PAREN_DEPTH == 220
 
 
@@ -73,6 +73,6 @@ def test_primer_refuses_when_prime_count_exceeds_cap():
     pytest.importorskip("pysat")
     expr = "a & b | !a & c"
     with pytest.raises(
-        ValueError, match="prime count exceeded MAX_PRIMER_PRIMES=2"
+        ValueError, match="prime count exceeded MAX_PRIMES=2"
     ):
         primer_on_off_primes(expr, max_primes=2)

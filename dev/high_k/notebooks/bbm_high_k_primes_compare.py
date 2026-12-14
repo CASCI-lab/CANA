@@ -547,8 +547,8 @@ if not REGENERATE_FROM_LOG_ONLY:
                 kind = "MemoryError: parser stack overflow"
             elif "refusing dense LUT" in msg:
                 kind = "ValueError: MAX_DENSE_LUT_K"
-            elif "prime count exceeded MAX_PRIMER_PRIMES" in msg:
-                kind = "ValueError: MAX_PRIMER_PRIMES"
+            elif "prime count exceeded MAX_PRIMES" in msg:
+                kind = "ValueError: MAX_PRIMES"
             elif "killed by signal" in msg:
                 kind = "TimeoutError-like: killed by signal"
             elif "exited without result" in msg:

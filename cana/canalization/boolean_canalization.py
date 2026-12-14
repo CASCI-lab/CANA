@@ -27,14 +27,11 @@ __all__ = [
     "make_transition_density_tables",
     "find_implicants_qmOLD",
     "computes_pi_coverage",
-    "find_two_symbols",
     "find_two_symbols_v2",
     "computes_ts_coverage",
 ]
 
-_TS_REEXPORTS = frozenset(
-    ("computes_ts_coverage", "find_two_symbols", "find_two_symbols_v2")
-)
+_TS_REEXPORTS = frozenset(("computes_ts_coverage", "find_two_symbols_v2"))
 
 
 def __getattr__(name):

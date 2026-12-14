@@ -38,7 +38,6 @@ __all__ = [
     "iter_on_off_primes",
     "require_syntactic_rof_ast",
     "MAX_PRIMES",
-    "MAX_PRIMER_PRIMES",
     "MAX_PRIMER_PAREN_DEPTH",
     "MAX_SAFE_PAREN_DEPTH",
     "OnOffPrimes",
@@ -84,18 +83,20 @@ _LAZY_EXPORTS = {
     "OnOffPrimes": ("cana.one_symbol.util", "OnOffPrimes"),
     "PrimeDict": ("cana.one_symbol.util", "PrimeDict"),
     "expr_to_pysat_formula": ("cana.one_symbol.util", "expr_to_pysat_formula"),
-    "one_symbol_to_primes": ("cana.one_symbol.util", "one_symbol_to_primes"),
+    "one_symbol_to_primes": (
+        "cana.function_outputs.one_symbol",
+        "one_symbol_to_primes",
+    ),
     "paren_nesting_depth": ("cana.one_symbol.util", "paren_nesting_depth"),
-    "primes_to_one_symbol": ("cana.one_symbol.util", "primes_to_one_symbol"),
+    "primes_to_one_symbol": (
+        "cana.function_outputs.one_symbol",
+        "primes_to_one_symbol",
+    ),
     "refuse_extreme_nesting": ("cana.one_symbol.util", "refuse_extreme_nesting"),
 }
 
 
 def __getattr__(name: str):
-    if name == "MAX_PRIMER_PRIMES":
-        value = __getattr__("MAX_PRIMES")
-        globals()[name] = value
-        return value
     target = _LAZY_EXPORTS.get(name)
     if target is None:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

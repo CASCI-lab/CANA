@@ -15,7 +15,7 @@ from high_k.general_primes import (
     EXPLORATION_TIMEOUT_S,
     MAX_DENSE_LUT_K,
     MAX_PRIMER_PAREN_DEPTH,
-    MAX_PRIMER_PRIMES,
+    MAX_PRIMES,
     MAX_PYEDA_PAREN_DEPTH,
     complete_sum_on_off_primes,
     primer_on_off_primes,
@@ -48,7 +48,7 @@ def test_timeout_constants():
     assert DEFAULT_TIMEOUT_S == 10.0
     assert EXPLORATION_TIMEOUT_S == 1.0
     assert MAX_DENSE_LUT_K == 20
-    assert MAX_PRIMER_PRIMES == 1_000_000
+    assert MAX_PRIMES == 1_000_000
     assert MAX_PYEDA_PAREN_DEPTH == 120
     assert MAX_PRIMER_PAREN_DEPTH == 220
 
@@ -122,7 +122,7 @@ def test_primer_refuses_when_prime_count_exceeds_cap():
     # Full ON primes for this expr: a&b, ~a&c, b&c (3 primes).
     expr = "a & b | !a & c"
     with pytest.raises(
-        ValueError, match="prime count exceeded MAX_PRIMER_PRIMES=2"
+        ValueError, match="prime count exceeded MAX_PRIMES=2"
     ):
         primer_on_off_primes(expr, timeout_s=0, max_primes=2)
 

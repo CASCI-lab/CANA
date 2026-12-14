@@ -831,7 +831,7 @@ class BooleanNode(object):
                     "n_samples is required when exact_k_max < 0 "
                     "(forced sampling path)"
                 )
-            mode = redundancy._redundancy_mode(
+            mode = redundancy._coverage_mode(
                 self.k, n, use_exact=False
             )
             redundancy._warn_if_sampled(
@@ -920,7 +920,7 @@ class BooleanNode(object):
                     "n_samples is required when exact_k_max < 0 "
                     "(forced sampling path)"
                 )
-            mode = redundancy._redundancy_mode(
+            mode = redundancy._coverage_mode(
                 self.k, n, use_exact=False
             )
             redundancy._warn_if_sampled(

@@ -19,13 +19,9 @@ from cana.one_symbol.util import (
 
 __all__ = [
     "MAX_PRIMES",
-    "MAX_PRIMER_PRIMES",
     "MAX_PRIMER_PAREN_DEPTH",
     "primer_on_off_primes",
 ]
-
-# Alias kept for callers / tests that used the high_k name.
-MAX_PRIMER_PRIMES = MAX_PRIMES
 
 
 def _constant_on_off(raw: str) -> Optional[OnOffPrimes]:
@@ -84,7 +80,7 @@ def _primer_polarity_primes(
             if len(out) >= max_primes:
                 raise ValueError(
                     f"refusing Primer-B: {polarity} prime count exceeded "
-                    f"MAX_PRIMER_PRIMES={max_primes} "
+                    f"MAX_PRIMES={max_primes} "
                     f"(stopped enumeration; partial result discarded)"
                 )
             if not lits:
@@ -98,7 +94,7 @@ def _primer_polarity_primes(
 def primer_on_off_primes(
     expr: str,
     *,
-    max_primes: int = MAX_PRIMER_PRIMES,
+    max_primes: int = MAX_PRIMES,
 ) -> OnOffPrimes:
     """Exact ON/OFF primes via PySAT Primer-B on ``f`` and ``~f``.
 
