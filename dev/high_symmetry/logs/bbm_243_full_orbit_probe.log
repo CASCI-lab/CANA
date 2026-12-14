@@ -1,0 +1,20 @@
+EXPECTED k= 9 heavy=on hit=True on=8 off=2 both=False v_Cell_chemotaxis_migration_fibroblast_phenotype
+EXPECTED k= 7 heavy=on hit=True on=7 off=1 both=True v_GNAI3_Fibroblast___Cytoplasm
+EXPECTED k= 7 heavy=on hit=True on=7 off=1 both=True v_GRB2_Fibroblast___Cytoplasm
+EXPECTED k= 7 heavy=on hit=True on=7 off=1 both=True v_IKK_complex_M1_macrophage___Cytoplasm
+EXPECTED k=10 heavy=on hit=True on=10 off=1 both=True v_Matrix_degradation_signal_phenotype
+EXPECTED k=13 heavy=on hit=True on=12 off=2 both=False v_PI3K_M1_macrophage___Cytoplasm
+EXPECTED k=19 heavy=on hit=True on=17 off=3 both=False v_PI3K_M2_macrophage__cytoplasm
+EXPECTED k=13 heavy=on hit=True on=11 off=3 both=False v_PI3K_phosphorylated
+EXPECTED k=16 heavy=on hit=True on=16 off=1 both=True v_PIK3R5_phosphorylated
+EXPECTED k=14 heavy=on hit=True on=13 off=2 both=False v_angiogenesis_signal_phenotype
+EXPECTED k=13 heavy=on hit=True on=9 off=5 both=False v_apoptosis_M1_macrophage_phenotype
+EXPECTED k=11 heavy=on hit=True on=8 off=4 both=False v_apoptosis_M2_macrophage_phenotype
+EXPECTED k=11 heavy=on hit=True on=8 off=4 both=False v_apoptosis_fibroblast_phenotype
+EXPECTED k=24 heavy=on hit=True on=24 off=1 both=True v_inflammation_signal_phenotype
+EXPECTED k= 7 heavy=on hit=True on=7 off=1 both=True v_osteoclastogenesis_signal_phenotype
+EXPECTED k=17 heavy=on hit=True on=16 off=2 both=False v_proliferation_survival_M1_macrophage_phenotype
+EXPECTED k=17 heavy=on hit=True on=16 off=2 both=False v_proliferation_survival_M2_macrophage_phenotype
+EXPECTED k= 8 heavy=on hit=True on=7 off=2 both=False v_proliferation_survival_fibroblast_phenotype
+both_hit=972 on_only=100 off_only=0 neither=4 cascade_fail=0
+expected_timeout_heavy_hits=18/18
