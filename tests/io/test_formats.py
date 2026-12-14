@@ -281,11 +281,12 @@ def test_from_file_booleannet_explicit_type(tmp_path):
     assert N.equivalent_to(BooleanNetwork.from_string(TINY_BNET, type="bnet"))
 
 
-def test_ambiguous_format_aliases_rejected():
+def test_unknown_format_rejected_legacy_aliases_accepted():
+    """Unknown names still fail; PyPI 1.0.0 logical/boolean map to booleannet."""
     with pytest.raises(ValueError, match="Unknown format"):
-        parse_string(TINY_BOOLEANNET, "logical")
-    with pytest.raises(ValueError, match="Unknown format"):
-        parse_string(TINY_BOOLEANNET, "boolean")
+        parse_string(TINY_BOOLEANNET, "not-a-format")
+    _assert_tiny(parse_string(TINY_BOOLEANNET, "logical"))
+    _assert_tiny(parse_string(TINY_BOOLEANNET, "boolean"))
 
 
 def test_empty_inputs_implies_constant_not_converse():
@@ -357,7 +358,10 @@ BBM_023 = next(
 )
 
 
-@pytest.mark.skipif(not BBM_023.is_dir(), reason="BBM corpus not checked out")
+@pytest.mark.skipif(
+    not BBM_023.is_dir(),
+    reason="BBM corpus not checked out (biodivine-boolean-models or BBM)",
+)
 def test_bbm_023_all_formats_equivalent():
     files = {
         "booleannet": BBM_023 / "model.booleannet.txt",

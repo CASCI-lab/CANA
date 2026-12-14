@@ -30,6 +30,8 @@ PathLike = Union[str, Path]
 
 FORMAT_ALIASES = {
     "booleannet": "booleannet",
+    "logical": "booleannet",  # PyPI 1.0.0 from_file type=
+    "boolean": "booleannet",  # loose docs / aliases
     "bnet": "bnet",
     "aeon": "aeon",
     "sbml": "sbml",
