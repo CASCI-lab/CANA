@@ -281,11 +281,12 @@ def test_from_file_booleannet_explicit_type(tmp_path):
     assert N.equivalent_to(BooleanNetwork.from_string(TINY_BNET, type="bnet"))
 
 
-def test_ambiguous_format_aliases_rejected():
+def test_unknown_format_rejected_legacy_aliases_accepted():
+    """Unknown names still fail; PyPI 1.0.0 logical/boolean map to booleannet."""
     with pytest.raises(ValueError, match="Unknown format"):
-        parse_string(TINY_BOOLEANNET, "logical")
-    with pytest.raises(ValueError, match="Unknown format"):
-        parse_string(TINY_BOOLEANNET, "boolean")
+        parse_string(TINY_BOOLEANNET, "not-a-format")
+    _assert_tiny(parse_string(TINY_BOOLEANNET, "logical"))
+    _assert_tiny(parse_string(TINY_BOOLEANNET, "boolean"))
 
 
 def test_empty_inputs_implies_constant_not_converse():
@@ -341,15 +342,27 @@ def test_empty_inputs_implies_constant_not_converse():
     assert N3.Nconstants == 0
 
 
-BBM_023 = (
-    Path(__file__).resolve().parents[2]
-    / "BBM"
-    / "models"
-    / "[id-023]__[var-9]__[in-1]__[MAMMALIAN-CELL-CYCLE-2006]"
+# Sibling of the CANA repo under the workspace root (e.g. CANA/../biodivine-boolean-models
+# when tests live in CANA/tests/). Also accept a short "BBM" checkout name.
+_BBM_ROOT_CANDIDATES = (
+    Path(__file__).resolve().parents[2] / "biodivine-boolean-models",
+    Path(__file__).resolve().parents[2] / "BBM",
+)
+_BBM_MODEL_023 = "[id-023]__[var-9]__[in-1]__[MAMMALIAN-CELL-CYCLE-2006]"
+BBM_023 = next(
+    (
+        root / "models" / _BBM_MODEL_023
+        for root in _BBM_ROOT_CANDIDATES
+        if (root / "models" / _BBM_MODEL_023).is_dir()
+    ),
+    _BBM_ROOT_CANDIDATES[0] / "models" / _BBM_MODEL_023,
 )
 
 
-@pytest.mark.skipif(not BBM_023.is_dir(), reason="BBM corpus not checked out")
+@pytest.mark.skipif(
+    not BBM_023.is_dir(),
+    reason="BBM corpus not checked out (biodivine-boolean-models or BBM)",
+)
 def test_bbm_023_all_formats_equivalent():
     files = {
         "booleannet": BBM_023 / "model.booleannet.txt",
