@@ -42,7 +42,7 @@ for _p in (_DEV_DIR, _PKG_ROOT):
         sys.path.insert(0, str(_p))
 
 from cana.boolean_node import BooleanNode
-from cana.canalization.canalizing_map import simplify_canalizing_map
+from cana.graphs.canalizing_map import simplify_canalizing_map
 
 from bbm_cm_roundtrip import TeeLogger, _fmt_secs  # noqa: E402
 

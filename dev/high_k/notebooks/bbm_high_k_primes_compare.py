@@ -59,7 +59,7 @@ from high_k.general_primes import (
     primer_on_off_primes,
 )
 from cana.function_properties.rof import check_syntactic_rof
-from cana.primes.rof_primes import iter_on_off_primes
+from cana.one_symbol.rof_primes import iter_on_off_primes
 from high_k.run_log import TeeLogger, run_log_dir, start_run_log
 from high_k.timing import call_in_subprocess, fmt_s
 from high_k.unate import check_syntactic_unate
@@ -547,8 +547,8 @@ if not REGENERATE_FROM_LOG_ONLY:
                 kind = "MemoryError: parser stack overflow"
             elif "refusing dense LUT" in msg:
                 kind = "ValueError: MAX_DENSE_LUT_K"
-            elif "prime count exceeded MAX_PRIMER_PRIMES" in msg:
-                kind = "ValueError: MAX_PRIMER_PRIMES"
+            elif "prime count exceeded MAX_PRIMES" in msg:
+                kind = "ValueError: MAX_PRIMES"
             elif "killed by signal" in msg:
                 kind = "TimeoutError-like: killed by signal"
             elif "exited without result" in msg:

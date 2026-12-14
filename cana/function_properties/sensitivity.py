@@ -26,7 +26,6 @@ available via :func:`bootstrap_activities` and :func:`bootstrap_sensitivity`.
 from __future__ import annotations
 
 import math
-import warnings
 from typing import List, Optional, Sequence, Union
 
 import numpy as np
@@ -267,66 +266,3 @@ def bootstrap_sensitivity(
     )
 
 
-def _coerce_bit_lut(
-    outputs: Union[BitLut, Sequence[object]], k: Optional[int] = None
-) -> BitLut:
-    if isinstance(outputs, BitLut):
-        if k is not None and int(k) != outputs.k:
-            raise ValueError(
-                "k={0} does not match bit_lut.k={1}".format(k, outputs.k)
-            )
-        return outputs
-    lut = BitLut.from_sequence(outputs)
-    if k is not None and int(k) != lut.k:
-        raise ValueError(
-            "k={0} does not match sequence length 2**{1}".format(k, lut.k)
-        )
-    return lut
-
-
-def activities(outputs, k=None):
-    """Deprecated alias of :func:`activities_from_bit_lut`.
-
-    ``outputs`` may be a :class:`~cana.function_outputs.bit_lut.BitLut` or a
-    length-``2**k`` 0/1 sequence.
-    """
-    warnings.warn(
-        "cana.function_properties.sensitivity.activities is deprecated; use activities_from_bit_lut",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    return activities_from_bit_lut(_coerce_bit_lut(outputs, k))
-
-
-def sensitivity(outputs, k=None, norm=False):
-    """Deprecated alias of :func:`sensitivity_from_bit_lut`.
-
-    ``outputs`` may be a :class:`~cana.function_outputs.bit_lut.BitLut` or a
-    length-``2**k`` 0/1 sequence.
-    """
-    warnings.warn(
-        "cana.function_properties.sensitivity.sensitivity is deprecated; use sensitivity_from_bit_lut",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    return sensitivity_from_bit_lut(_coerce_bit_lut(outputs, k), norm=norm)
-
-
-def activities_old(node):
-    """Deprecated alias of node :meth:`~cana.boolean_node.BooleanNode.activities_from_schemata`."""
-    warnings.warn(
-        "cana.function_properties.sensitivity.activities_old is deprecated; use activities_from_schemata",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    return node.activities_from_schemata()
-
-
-def sensitivity_old(node, norm=False):
-    """Deprecated alias of node :meth:`~cana.boolean_node.BooleanNode.sensitivity_from_schemata`."""
-    warnings.warn(
-        "cana.function_properties.sensitivity.sensitivity_old is deprecated; use sensitivity_from_schemata",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    return node.sensitivity_from_schemata(norm=norm)

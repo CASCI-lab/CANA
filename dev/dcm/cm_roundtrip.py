@@ -18,7 +18,7 @@ from pathlib import Path
 
 import networkx as nx
 from cana.boolean_network import BooleanNetwork
-from cana.canalization.cm_lut import lut_from_canalizing_map
+from cana.graphs.canalizing_map.lut import lut_from_canalizing_map
 
 try:
     from cana.drawing.canalizing_map import draw_canalizing_map_graphviz

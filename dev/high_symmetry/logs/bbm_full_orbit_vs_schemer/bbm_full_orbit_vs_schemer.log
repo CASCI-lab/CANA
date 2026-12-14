@@ -1,0 +1,67 @@
+log_path=/home/kyuhyongpark/CANA/CANA/dev/high_symmetry/logs/bbm_full_orbit_vs_schemer/bbm_full_orbit_vs_schemer.log
+models_root=/home/kyuhyongpark/CANA/biodivine-boolean-models/models
+MAX_K=6 (keep k < 7)
+progress kept=500 seen=549 hits=1000 miss=0 mismatch=0 elapsed=0.2s
+progress kept=1000 seen=1091 hits=2000 miss=0 mismatch=0 elapsed=0.4s
+progress kept=1500 seen=1606 hits=3000 miss=0 mismatch=0 elapsed=0.5s
+progress kept=2000 seen=2117 hits=3999 miss=0 mismatch=0 elapsed=0.7s
+progress kept=2500 seen=2627 hits=4999 miss=0 mismatch=0 elapsed=0.8s
+progress kept=3000 seen=3186 hits=5999 miss=0 mismatch=0 elapsed=1.1s
+progress kept=3500 seen=3733 hits=6999 miss=0 mismatch=0 elapsed=1.5s
+progress kept=4000 seen=4265 hits=7999 miss=0 mismatch=0 elapsed=1.7s
+progress kept=4500 seen=4779 hits=8999 miss=0 mismatch=0 elapsed=1.9s
+progress kept=5000 seen=5299 hits=9999 miss=0 mismatch=0 elapsed=2.1s
+progress kept=5500 seen=5836 hits=10999 miss=0 mismatch=0 elapsed=2.2s
+progress kept=6000 seen=6364 hits=11999 miss=0 mismatch=0 elapsed=2.4s
+progress kept=6500 seen=6915 hits=12999 miss=0 mismatch=0 elapsed=2.6s
+progress kept=7000 seen=7478 hits=13999 miss=0 mismatch=0 elapsed=2.9s
+progress kept=7500 seen=8004 hits=14999 miss=0 mismatch=0 elapsed=3.2s
+progress kept=8000 seen=8545 hits=15999 miss=0 mismatch=0 elapsed=3.5s
+progress kept=8500 seen=9102 hits=16999 miss=0 mismatch=0 elapsed=3.8s
+progress kept=9000 seen=9643 hits=17999 miss=0 mismatch=0 elapsed=3.9s
+progress kept=9500 seen=10158 hits=18999 miss=0 mismatch=0 elapsed=4.0s
+progress kept=10000 seen=10672 hits=19999 miss=0 mismatch=0 elapsed=4.1s
+progress kept=10500 seen=11188 hits=20999 miss=0 mismatch=0 elapsed=4.2s
+progress kept=11000 seen=11698 hits=21999 miss=0 mismatch=0 elapsed=4.3s
+progress kept=11500 seen=12213 hits=22999 miss=0 mismatch=0 elapsed=4.4s
+progress kept=12000 seen=12723 hits=23999 miss=0 mismatch=0 elapsed=4.5s
+progress kept=12500 seen=13244 hits=24999 miss=0 mismatch=0 elapsed=4.6s
+progress kept=13000 seen=13846 hits=25999 miss=0 mismatch=0 elapsed=5.0s
+progress kept=13500 seen=14632 hits=26999 miss=0 mismatch=0 elapsed=5.3s
+progress kept=14000 seen=15472 hits=27999 miss=0 mismatch=0 elapsed=6.6s
+progress kept=14500 seen=16180 hits=28999 miss=0 mismatch=0 elapsed=6.8s
+progress kept=15000 seen=16931 hits=29999 miss=0 mismatch=0 elapsed=7.2s
+progress kept=15500 seen=17497 hits=30996 miss=0 mismatch=0 elapsed=7.4s
+progress kept=16000 seen=18127 hits=31996 miss=0 mismatch=0 elapsed=7.9s
+
+=== summary ===
+models_root=/home/kyuhyongpark/CANA/biodivine-boolean-models/models
+rules_seen=18237 rules_kept_k<7=16078
+cascade_fail=0
+nonempty_polarities=32152
+bypass_hit=32152 bypass_miss=0
+match=32152 mismatch=0
+sweep_wall_s=7.94
+
+hits / misses by k:
+  k=1: hit=10240 miss=0
+  k=2: hit=8778 miss=0
+  k=3: hit=5127 miss=0
+  k=4: hit=3327 miss=0
+  k=5: hit=3144 miss=0
+  k=6: hit=1536 miss=0
+
+timing on bypass hits (seconds):
+  bypass  n=32152 sum=0.100590 median=2.795976e-06 mean=3.128590e-06
+  schemer n=32152 sum=0.136971 median=3.285997e-06 mean=4.260114e-06
+  schemer/bypass ratio median=1.21 mean=1.31
+
+timing by k (bypass hits):
+  k=1 n=10240 bypass_med=2.254994e-06 schemer_med=2.465007e-06 bypass_sum=0.025722 schemer_sum=0.029168
+  k=2 n=8778 bypass_med=2.705012e-06 schemer_med=3.206995e-06 bypass_sum=0.025939 schemer_sum=0.035455
+  k=3 n=5127 bypass_med=2.976012e-06 schemer_med=3.716996e-06 bypass_sum=0.017417 schemer_sum=0.024909
+  k=4 n=3327 bypass_med=3.146008e-06 schemer_med=3.986992e-06 bypass_sum=0.012185 schemer_sum=0.017971
+  k=5 n=3144 bypass_med=3.385998e-06 schemer_med=4.273490e-06 bypass_sum=0.012645 schemer_sum=0.019022
+  k=6 n=1536 bypass_med=3.597001e-06 schemer_med=4.549016e-06 bypass_sum=0.006683 schemer_sum=0.010445
+wrote /home/kyuhyongpark/CANA/CANA/dev/high_symmetry/logs/bbm_full_orbit_vs_schemer/bbm_full_orbit_vs_schemer_hits.csv
+OK: all bypass hits matched schematodes

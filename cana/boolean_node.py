@@ -25,9 +25,9 @@ from statistics import mean
 import numpy as np
 import pandas as pd
 
-import cana.canalization.boolean_canalization as BCanalization
-import cana.canalization.cboolean_canalization as cBCanalization
-from cana.canalization.canalizing_map import build_canalizing_map
+import cana.one_symbol.cquine_mccluskey as cBCanalization
+from cana.graphs.canalizing_map.build import build_canalizing_map
+from cana.two_symbol.construct import computes_ts_coverage
 import cana.function_properties.bias as bias
 import cana.function_properties.redundancy as redundancy
 import cana.function_properties.sampling as sampling
@@ -693,7 +693,7 @@ class BooleanNode(object):
         _refuse_coverage_k(self.k, kind="ts_coverage")
         self.function.get_two_symbol_schemata()
         if self._ts_coverage is None:
-            self._ts_coverage = BCanalization.computes_ts_coverage(
+            self._ts_coverage = computes_ts_coverage(
                 self.k, self.function, self._two_symbols
             )
         return self._ts_coverage
@@ -733,7 +733,7 @@ class BooleanNode(object):
             polarity (int) : Function-value polarity to return. Default is
                 ``None``, returning both ``[0, 1]``.
             builder (str or callable) : CM construction method. Default is ``'legacy'``.
-                See :func:`cana.canalization.canalizing_map.build_canalizing_map`.
+                See :func:`cana.graphs.canalizing_map.build_canalizing_map`.
             output (int) : Silent alias of ``polarity``.
 
         Returns:
@@ -841,7 +841,7 @@ class BooleanNode(object):
                     "n_samples is required when exact_k_max < 0 "
                     "(forced sampling path)"
                 )
-            mode = redundancy._redundancy_mode(
+            mode = redundancy._coverage_mode(
                 self.k, n, use_exact=False
             )
             redundancy._warn_if_sampled(
@@ -930,7 +930,7 @@ class BooleanNode(object):
                     "n_samples is required when exact_k_max < 0 "
                     "(forced sampling path)"
                 )
-            mode = redundancy._redundancy_mode(
+            mode = redundancy._coverage_mode(
                 self.k, n, use_exact=False
             )
             redundancy._warn_if_sampled(

@@ -74,7 +74,7 @@ skip = "pp* *-musllinux_* cp31?t-*"
 [tool.setuptools]
 ext-modules = [
     {name = "cana.cutils", sources = ["cana/cutils.c"]},
-    {name = "cana.canalization.cboolean_canalization", sources = ["cana/canalization/cboolean_canalization.c"]},
+    {name = "cana.one_symbol.cquine_mccluskey", sources = ["cana/one_symbol/cquine_mccluskey.c"]},
 ]
 
 [tool.setuptools.packages.find]

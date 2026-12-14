@@ -325,7 +325,7 @@ class BooleanFunction(object):
 
         # Expression cascade before any LUT/QM (high-k friendly).
         if self.positional_expression is not None:
-            from cana.primes.cascade import on_off_primes_from_expression
+            from cana.one_symbol.cascade import on_off_primes_from_expression
             from cana.function_outputs.one_symbol import (
                 primes_to_one_symbol,
             )
@@ -472,14 +472,14 @@ class BooleanFunction(object):
         of a verified PI cover).  Otherwise leaves the flag unchanged.
         """
         # Local import avoids a circular import at module load time.
-        import cana.canalization.boolean_canalization as BCanalization
+        from cana.two_symbol import find_two_symbols_v2
 
         k = self.k
         pi0 = one_symbol.get(0, set())
         pi1 = one_symbol.get(1, set())
         self.two_symbol_schemata = (
-            BCanalization.find_two_symbols_v2(k=k, prime_implicants=pi0),
-            BCanalization.find_two_symbols_v2(k=k, prime_implicants=pi1),
+            find_two_symbols_v2(k=k, prime_implicants=pi0),
+            find_two_symbols_v2(k=k, prime_implicants=pi1),
         )
         if self.one_symbol_is_prime_implicant is True:
             self.two_symbol_is_canonical = True
@@ -529,7 +529,7 @@ class BooleanFunction(object):
                 "verify_two_symbol_schemata requires two_symbol_schemata"
             )
         # Local import avoids a circular import at module load time.
-        import cana.canalization.boolean_canalization as BCanalization
+        from cana.two_symbol import find_two_symbols_v2
 
         expanded = two_symbol_to_one_symbol(self.two_symbol_schemata)
         pi_cover = None  # type: Optional[OneSymbolSchemata]
@@ -570,12 +570,8 @@ class BooleanFunction(object):
 
         k = self.k
         rebuilt = (
-            BCanalization.find_two_symbols_v2(
-                k=k, prime_implicants=pi_cover.get(0, set())
-            ),
-            BCanalization.find_two_symbols_v2(
-                k=k, prime_implicants=pi_cover.get(1, set())
-            ),
+            find_two_symbols_v2(k=k, prime_implicants=pi_cover.get(0, set())),
+            find_two_symbols_v2(k=k, prime_implicants=pi_cover.get(1, set())),
         )
         ok = self.two_symbol_schemata == rebuilt
         self.two_symbol_is_canonical = ok

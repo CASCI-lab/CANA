@@ -46,8 +46,8 @@ for _p in (_DEV_DIR, _PKG_ROOT):
         sys.path.insert(0, str(_p))
 
 from cana.boolean_node import BooleanNode
-from cana.canalization.cm_lut import lut_from_canalizing_map
-from cana.canalization.cm_simplify import (
+from cana.graphs.canalizing_map.lut import lut_from_canalizing_map
+from cana.graphs.canalizing_map.simplify import (
     classify_unit,
     is_threshold_like,
     reduce_threshold_unit,
@@ -139,7 +139,7 @@ def effective_max_k(smoke: bool, max_k: int, smoke_max_k: int) -> int:
 
 
 # %% [markdown]
-# ## Classification + reduction (from ``cana.canalization.cm_simplify``)
+# ## Classification + reduction (from ``cana.graphs.canalizing_map.simplify``)
 
 
 # %%

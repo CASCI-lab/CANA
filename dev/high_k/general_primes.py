@@ -10,7 +10,7 @@ Backends (separate APIs; no cascade):
 
 1. CANA Quine–McCluskey over a dense LUT
 2. PyEDA :meth:`~pyeda.boolalg.expr.Expression.complete_sum`
-3. PySAT Primer-B (core in :mod:`cana.primes.primer`; timed wrapper here)
+3. PySAT Primer-B (core in :mod:`cana.one_symbol.primer`; timed wrapper here)
 
 Wall-clock limits use :func:`~high_k.timing.call_in_subprocess` (dev only).
 """
@@ -33,14 +33,14 @@ ensure_cana_on_path()
 
 from cana.function_outputs.bit_lut import MAX_DENSE_LUT_K  # noqa: E402
 from cana.function_outputs.expression import normalize_operators  # noqa: E402
-from cana.primes.primer import primer_on_off_primes as _primer_core  # noqa: E402
-from cana.primes.util import MAX_PRIMES as MAX_PRIMER_PRIMES  # noqa: E402
+from cana.one_symbol.primer import primer_on_off_primes as _primer_core  # noqa: E402
+from cana.one_symbol.util import MAX_PRIMES  # noqa: E402
 
 __all__ = [
     "DEFAULT_TIMEOUT_S",
     "EXPLORATION_TIMEOUT_S",
     "MAX_DENSE_LUT_K",
-    "MAX_PRIMER_PRIMES",
+    "MAX_PRIMES",
     "MAX_PRIMER_PAREN_DEPTH",
     "MAX_PYEDA_PAREN_DEPTH",
     "qm_on_off_primes",
@@ -202,9 +202,9 @@ def complete_sum_on_off_primes(
 
 
 def _primer_on_off_primes_inprocess(
-    expr: str, max_primes: int = MAX_PRIMER_PRIMES
+    expr: str, max_primes: int = MAX_PRIMES
 ) -> OnOffPrimes:
-    """In-process Primer-B via :func:`cana.primes.primer.primer_on_off_primes`."""
+    """In-process Primer-B via :func:`cana.one_symbol.primer.primer_on_off_primes`."""
     return _primer_core(expr, max_primes=max_primes)
 
 
@@ -223,11 +223,11 @@ def primer_on_off_primes(
     expr: str,
     *,
     timeout_s: float = DEFAULT_TIMEOUT_S,
-    max_primes: int = MAX_PRIMER_PRIMES,
+    max_primes: int = MAX_PRIMES,
 ) -> OnOffPrimes:
     """Exact ON/OFF primes via PySAT Primer-B, with optional wall-clock kill.
 
-    Core algorithm is :func:`cana.primes.primer.primer_on_off_primes`.
+    Core algorithm is :func:`cana.one_symbol.primer.primer_on_off_primes`.
     *timeout_s* ``<= 0`` runs in-process; otherwise uses
     :func:`~high_k.timing.call_in_subprocess`.
     """

@@ -51,7 +51,7 @@ from cana.boolean_node import BooleanNode  # noqa: E402
 from cana.io import import_detached_rule  # noqa: E402
 from cana.nodes_builder import detached_rule_to_node  # noqa: E402
 from cana.function_outputs.one_symbol import primes_to_one_symbol  # noqa: E402
-from cana.primes.cascade import on_off_primes_from_expression  # noqa: E402
+from cana.one_symbol.cascade import on_off_primes_from_expression  # noqa: E402
 from cana.function_properties.bias import bootstrap_bias  # noqa: E402
 from cana.function_properties.redundancy import sample_pi_coverage  # noqa: E402
 

@@ -97,13 +97,13 @@ def input_names_in_expression(
 
     ``known_names`` order is preserved.  Intended for named (input)
     expressions, not positional ``x_i`` IR.
+
+    Names are matched as identifier tokens (same rules as
+    :func:`expression_identifiers`), so each entry of ``known_names`` should
+    itself be a single identifier.
     """
-    padded = "*" + expr + "*"
-    found: List[str] = []
-    for name in known_names:
-        if re.search(r"\W" + re.escape(name) + r"\W", padded):
-            found.append(name)
-    return found
+    present = set(expression_identifiers(expr))
+    return [name for name in known_names if name in present]
 
 
 def positional_names(k: int) -> List[str]:

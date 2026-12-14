@@ -273,10 +273,6 @@ def _coverage_mode(k: int, n: int, *, use_exact: bool) -> str:
     return "sampled"
 
 
-# Back-compat alias used by BooleanNode / older call sites.
-_redundancy_mode = _coverage_mode
-
-
 def _warn_if_sampled(
     what: str,
     *,
@@ -317,10 +313,6 @@ def _pack_coverage_result(
     if return_mode:
         return estimate, mode
     return estimate
-
-
-# Back-compat alias.
-_pack_redundancy_result = _pack_coverage_result
 
 
 def sample_pi_coverage(

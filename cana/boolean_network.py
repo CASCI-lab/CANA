@@ -43,7 +43,7 @@ from cana.cutils import (
 )
 
 # from cana.utils import *
-from cana.canalization.cm_simplify import simplify_canalizing_map
+from cana.graphs.canalizing_map.simplify import simplify_canalizing_map
 from cana.graphs.activity_graph import build_activity_graph
 from cana.graphs.effective_graph import (
     build_conditional_effective_graph,
@@ -1764,29 +1764,38 @@ class BooleanNetwork:
 
         Args:
             output (int) : The output DCM to return. Default is ``None``, retuning both [0,1].
-            simplify (bool) : If ``True``, apply threshold-unit reduction via
-                :func:`cana.canalization.cm_simplify.simplify_canalizing_map`
-                (does not remove ``tau=0`` constant schemata).
+            simplify (bool) : If ``True``, simplify each node's CM (threshold-unit
+                reduction via
+                :func:`cana.graphs.canalizing_map.simplify.simplify_canalizing_map`,
+                without removing isolates), compose them, then simplify the
+                composed DCM again (does not remove ``tau=0`` constant schemata).
             builder (str or callable) : Per-node CM construction method. Default is
-                ``'legacy'``. See :func:`cana.canalization.canalizing_map.build_canalizing_map`
-                and :data:`cana.canalization.canalizing_map.CM_BUILDERS`.
+                ``'legacy'``. See :func:`cana.graphs.canalizing_map.build_canalizing_map`
+                and :data:`cana.graphs.canalizing_map.CM_BUILDERS`.
             remove_isolates (bool) : If ``True`` (default), drop isolated nodes after
                 compose. Isolate cleanup is orthogonal to ``simplify``: unused
                 opposite-polarity variable stubs from other nodes' CMs are typically
                 noise for drawing/analysis. Pass ``False`` for a raw composed graph.
+                When ``simplify`` is ``True``, isolate policy is applied only on
+                the composed DCM (per-node simplify keeps ``remove_isolates=False``).
 
         Returns:
             DCM (networkx.DiGraph) : a directed graph representation of the DCM.
 
         See Also:
             :func:`boolean_node.canalizing_map` for the CM and :func:`drawing.draw_dynamics_canalizing_map_graphviz` for plotting.
-            :func:`cana.canalization.cm_simplify.simplify_canalizing_map` for the simplify rules.
-            :data:`cana.canalization.canalizing_map.CM_BUILDERS` for named builders.
+            :func:`cana.graphs.canalizing_map.simplify.simplify_canalizing_map` for the simplify rules.
+            :data:`cana.graphs.canalizing_map.CM_BUILDERS` for named builders.
         """
         CMs = []
         for node in self.nodes:
             if self.keep_constants or not node.constant:
-                CMs.append(node.canalizing_map(output, builder=builder))
+                cm = node.canalizing_map(output, builder=builder)
+                if simplify:
+                    simplify_canalizing_map(
+                        cm, copy=False, remove_isolates=False
+                    )
+                CMs.append(cm)
         # https://networkx.github.io/documentation/stable/reference/algorithms/generated/networkx.algorithms.operators.all.compose_all.html
         DCM = nx.compose_all(CMs)
         DCM.name = "DCM: %s" % (self.name)
