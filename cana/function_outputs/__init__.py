@@ -325,7 +325,7 @@ class BooleanFunction(object):
 
         # Expression cascade before any LUT/QM (high-k friendly).
         if self.positional_expression is not None:
-            from cana.primes.cascade import on_off_primes_from_expression
+            from cana.one_symbol.cascade import on_off_primes_from_expression
             from cana.function_outputs.one_symbol import (
                 primes_to_one_symbol,
             )
@@ -472,7 +472,7 @@ class BooleanFunction(object):
         of a verified PI cover).  Otherwise leaves the flag unchanged.
         """
         # Local import avoids a circular import at module load time.
-        from cana.canalization.two_symbol import find_two_symbols_v2
+        from cana.two_symbol import find_two_symbols_v2
 
         k = self.k
         pi0 = one_symbol.get(0, set())
@@ -529,7 +529,7 @@ class BooleanFunction(object):
                 "verify_two_symbol_schemata requires two_symbol_schemata"
             )
         # Local import avoids a circular import at module load time.
-        from cana.canalization.two_symbol import find_two_symbols_v2
+        from cana.two_symbol import find_two_symbols_v2
 
         expanded = two_symbol_to_one_symbol(self.two_symbol_schemata)
         pi_cover = None  # type: Optional[OneSymbolSchemata]

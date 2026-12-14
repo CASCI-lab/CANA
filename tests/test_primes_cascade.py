@@ -6,8 +6,8 @@ import pytest
 
 from cana.function_outputs.bit_lut import BitLut, MAX_DENSE_LUT_K
 from cana.function_outputs import BooleanFunction
-from cana.primes.cascade import on_off_primes_from_expression
-from cana.primes.util import MAX_PRIMES
+from cana.one_symbol.cascade import on_off_primes_from_expression
+from cana.one_symbol.util import MAX_PRIMES
 
 
 def test_cascade_rof_ok():
@@ -54,13 +54,13 @@ def test_cascade_non_rof_primer_or_unsuccessful():
 
 
 def test_cascade_warns_when_primer_raises_import_error(monkeypatch):
-    from cana.primes import cascade as cascade_mod
+    from cana.one_symbol import cascade as cascade_mod
 
     def _boom(_expr, **_kwargs):
         raise ImportError("No module named 'pysat'")
 
     monkeypatch.setattr(
-        "cana.primes.primer.primer_on_off_primes", _boom
+        "cana.one_symbol.primer.primer_on_off_primes", _boom
     )
     with pytest.warns(UserWarning, match=r"Primer-B path skipped.*pysat"):
         result = cascade_mod.on_off_primes_from_expression(
@@ -96,13 +96,13 @@ def test_fo_cascade_miss_existing_bit_lut_uses_qm():
 
 
 def test_fo_cascade_miss_builds_lut_when_k_small(monkeypatch):
-    from cana.primes.cascade import PrimesResult
+    from cana.one_symbol.cascade import PrimesResult
 
     def _fail(_expr, **_kwargs):
         return PrimesResult(status="unsuccessful", message="forced")
 
     monkeypatch.setattr(
-        "cana.primes.cascade.on_off_primes_from_expression", _fail
+        "cana.one_symbol.cascade.on_off_primes_from_expression", _fail
     )
 
     fo = BooleanFunction(
@@ -116,13 +116,13 @@ def test_fo_cascade_miss_builds_lut_when_k_small(monkeypatch):
 
 
 def test_fo_refuses_huge_k_after_cascade_miss(monkeypatch):
-    from cana.primes.cascade import PrimesResult
+    from cana.one_symbol.cascade import PrimesResult
 
     def _fail(_expr, **_kwargs):
         return PrimesResult(status="unsuccessful", message="forced")
 
     monkeypatch.setattr(
-        "cana.primes.cascade.on_off_primes_from_expression", _fail
+        "cana.one_symbol.cascade.on_off_primes_from_expression", _fail
     )
 
     k = MAX_DENSE_LUT_K + 1

@@ -4,9 +4,9 @@
 # These tests were hand calculated by Luis M. Rocha and implemented by Rion B. Correia.
 # Checks were made with the online tool: http://www.mathematik.uni-marburg.de/~thormae/lectures/ti1/code/qmc/
 #
-from cana.canalization.boolean_canalization import *
-from cana.canalization.cboolean_canalization import *
-from cana.canalization.two_symbol import find_two_symbols_v2
+from cana.one_symbol.quine_mccluskey import *
+from cana.one_symbol.cquine_mccluskey import *
+from cana.two_symbol import find_two_symbols_v2
 from cana.cutils import outputs_to_binstates_of_given_type
 from helper import *
 

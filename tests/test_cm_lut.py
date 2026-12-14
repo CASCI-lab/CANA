@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Firm tests for CM → LUT reconstruction (``cana.canalization.cm_lut``).
+Firm tests for CM → LUT reconstruction (``cana.graphs.canalizing_map.lut``).
 
 All canalizing maps here are hand-built NetworkX graphs.  They do **not**
 depend on ``BooleanNode.canalizing_map`` (forward-builder roundtrips live in
@@ -11,7 +11,7 @@ from __future__ import annotations
 import networkx as nx
 import pytest
 
-from cana.canalization.cm_lut import (
+from cana.graphs.canalizing_map.lut import (
     ROLE_POLARITY0,
     ROLE_POLARITY1,
     ROLE_SCHEMA,

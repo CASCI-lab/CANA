@@ -14,7 +14,7 @@ from high_symmetry.paths import ensure_cana_on_path
 
 ensure_cana_on_path()
 
-from cana.canalization.two_symbol import find_two_symbols_v2  # noqa: E402
+from cana.two_symbol import find_two_symbols_v2  # noqa: E402
 
 
 def _pure_or_pis(k: int) -> list[str]:

@@ -40,8 +40,8 @@ for _p in (_DEV_DIR, _PKG_ROOT):
         sys.path.insert(0, str(_p))
 
 from cana.boolean_node import BooleanNode
-from cana.canalization.canalizing_map import simplify_canalizing_map
-from cana.canalization.cm_lut import lut_from_canalizing_map
+from cana.graphs.canalizing_map import simplify_canalizing_map
+from cana.graphs.canalizing_map.lut import lut_from_canalizing_map
 
 from bbm_cm_roundtrip import (  # noqa: E402
     NodeRoundtrip,
@@ -145,7 +145,7 @@ def make_node(k: int, func_id: int) -> BooleanNode:
 def apply_stock_dcm_simplify(cm: nx.DiGraph) -> nx.DiGraph:
     """Apply DCM simplify to a canalizing-map graph (copy).
 
-    Delegates to :func:`~cana.canalization.canalizing_map.simplify_canalizing_map`
+    Delegates to :func:`~cana.graphs.canalizing_map.simplify_canalizing_map`
     — the same helper used by ``BooleanNetwork.dynamics_canalization_map``.
     """
     return simplify_canalizing_map(cm, copy=True, remove_isolates=True)

@@ -6,13 +6,13 @@ import networkx as nx
 import pytest
 
 from cana.boolean_node import BooleanNode
-from cana.canalization.cm_lut import (
+from cana.graphs.canalizing_map.lut import (
     ROLE_POLARITY0,
     ROLE_SCHEMA,
     ROLE_SYMMETRY,
     lut_from_canalizing_map,
 )
-from cana.canalization.cm_simplify import (
+from cana.graphs.canalizing_map.simplify import (
     CLASS_AND,
     CLASS_LINEAR,
     CLASS_OR,
@@ -400,7 +400,7 @@ class TestSimplifyCanalizingMap:
         _assert_exact_roundtrip_simplified(node, builder="legacy")
 
     def test_reexport_from_canalizing_map(self):
-        from cana.canalization.canalizing_map import (
+        from cana.graphs.canalizing_map import (
             simplify_canalizing_map as reexported,
         )
 

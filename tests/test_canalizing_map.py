@@ -13,13 +13,13 @@ import pytest
 
 from cana.boolean_network import BooleanNetwork
 from cana.boolean_node import BooleanNode
-from cana.canalization.canalizing_map import (
+from cana.graphs.canalizing_map import (
     build_canalizing_map,
     build_canalizing_map_canonical,
     build_canalizing_map_legacy,
     simplify_canalizing_map,
 )
-from cana.canalization.cm_lut import (
+from cana.graphs.canalizing_map.lut import (
     ROLE_POLARITY0,
     ROLE_POLARITY1,
     ROLE_SCHEMA,

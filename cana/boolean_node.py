@@ -25,9 +25,9 @@ from statistics import mean
 import numpy as np
 import pandas as pd
 
-import cana.canalization.cboolean_canalization as cBCanalization
-from cana.canalization.canalizing_map import build_canalizing_map
-from cana.canalization.two_symbol import computes_ts_coverage
+import cana.one_symbol.cquine_mccluskey as cBCanalization
+from cana.graphs.canalizing_map.build import build_canalizing_map
+from cana.two_symbol.construct import computes_ts_coverage
 import cana.function_properties.bias as bias
 import cana.function_properties.redundancy as redundancy
 import cana.function_properties.sampling as sampling
@@ -723,7 +723,7 @@ class BooleanNode(object):
             polarity (int) : Function-value polarity to return. Default is
                 ``None``, returning both ``[0, 1]``.
             builder (str or callable) : CM construction method. Default is ``'legacy'``.
-                See :func:`cana.canalization.canalizing_map.build_canalizing_map`.
+                See :func:`cana.graphs.canalizing_map.build_canalizing_map`.
             output (int) : Silent alias of ``polarity``.
 
         Returns:

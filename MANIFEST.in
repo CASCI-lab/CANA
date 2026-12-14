@@ -1,2 +1,2 @@
 global-include *.pyx
-include cana/canalization/*.pyx
+include cana/one_symbol/*.pyx

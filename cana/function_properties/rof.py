@@ -10,7 +10,7 @@ formula may become read-once only after algebraic rewriting (e.g.
 ``is_rof`` in return dicts means *syntactic* ROF.
 
 Prime count / generation for syntactic ROFs lives in
-:mod:`cana.primes.rof_primes`.
+:mod:`cana.one_symbol.rof_primes`.
 """
 from __future__ import annotations
 

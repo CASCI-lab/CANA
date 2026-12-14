@@ -4,7 +4,7 @@
 # Enumerate Boolean look-up tables for every `k <= MAX_K` (default 5), build a
 # canalizing map via `BooleanNode.canalizing_map` for each builder in
 # `BUILDERS` (legacy and canonical), reconstruct the LUT with
-# `cana.canalization.cm_lut.lut_from_canalizing_map`, and report fail
+# `cana.graphs.canalizing_map.lut.lut_from_canalizing_map`, and report fail
 # fractions by `(builder, k)`.
 #
 # * **Exhaustive** when `2^(2^k) <= SAMPLE_N` (default 2048 → full enum for

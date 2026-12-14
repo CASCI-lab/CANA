@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Tests for syntactic ROF checks and :mod:`cana.primes.rof_primes`."""
+"""Tests for syntactic ROF checks and :mod:`cana.one_symbol.rof_primes`."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -12,7 +12,7 @@ from cana.function_properties.rof import (
     check_syntactic_rof_ast,
 )
 from cana.nodes_builder import named_expression_to_detached_rule
-from cana.primes.rof_primes import (
+from cana.one_symbol.rof_primes import (
     SafeNetworkPrimes,
     count_on_off_primes,
     count_rof_primes,

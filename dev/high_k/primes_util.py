@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Shared prime helpers: core in :mod:`cana.primes.util`, pyeda extras here."""
+"""Shared prime helpers: core in :mod:`cana.one_symbol.util`, pyeda extras here."""
 from __future__ import annotations
 
 from typing import List
@@ -9,7 +9,7 @@ from high_k.paths import ensure_cana_on_path
 ensure_cana_on_path()
 
 from cana.function_outputs.expression import normalize_operators  # noqa: E402
-from cana.primes.util import (  # noqa: E402
+from cana.one_symbol.util import (  # noqa: E402
     MAX_PRIMER_PAREN_DEPTH,
     MAX_SAFE_PAREN_DEPTH,
     PrimeDict,

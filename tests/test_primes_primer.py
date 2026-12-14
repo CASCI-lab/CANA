@@ -1,17 +1,17 @@
 # -*- coding: utf-8 -*-
-"""Tests for :mod:`cana.primes.primer` (in-process; no wall-clock timeout)."""
+"""Tests for :mod:`cana.one_symbol.primer` (in-process; no wall-clock timeout)."""
 from __future__ import annotations
 
 import pytest
 
 from cana.nodes_builder import named_expression_to_detached_rule
-from cana.primes.primer import (
+from cana.one_symbol.primer import (
     MAX_PRIMER_PAREN_DEPTH,
     MAX_PRIMER_PRIMES,
     primer_on_off_primes,
 )
 from cana.function_outputs.bit_lut import MAX_DENSE_LUT_K
-from cana.primes.util import one_symbol_to_primes
+from cana.one_symbol.util import one_symbol_to_primes
 
 
 def _freeze(prime_list) -> frozenset:

@@ -30,7 +30,7 @@ ensure_cana_on_path()
 from cana.boolean_network import BooleanNetwork  # noqa: E402
 from cana.function_outputs.expression import positional_names  # noqa: E402
 from cana.function_outputs.one_symbol import primes_to_one_symbol  # noqa: E402
-from cana.primes.cascade import on_off_primes_from_expression  # noqa: E402
+from cana.one_symbol.cascade import on_off_primes_from_expression  # noqa: E402
 
 MODEL_NAME = (
     "[id-243]__[var-853]__[in-223]__[RHEUMATOID-ARTHRITIS-MULTI-CELLULAR]"

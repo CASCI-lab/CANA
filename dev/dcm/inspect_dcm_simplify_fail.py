@@ -28,8 +28,8 @@ for _p in (_DEV_DIR, _PKG_ROOT):
         sys.path.insert(0, str(_p))
 
 from cana.boolean_node import BooleanNode
-from cana.canalization.canalizing_map import simplify_canalizing_map
-from cana.canalization.cm_lut import lut_from_canalizing_map
+from cana.graphs.canalizing_map import simplify_canalizing_map
+from cana.graphs.canalizing_map.lut import lut_from_canalizing_map
 from bbm_cm_roundtrip import is_exact_roundtrip  # noqa: E402
 
 try:
@@ -67,7 +67,7 @@ _DOT_STATIC_URL = (
 # %% [markdown]
 # ## Helpers — LUT rebuild + DCM simplify
 #
-# Uses :func:`cana.canalization.canalizing_map.simplify_canalizing_map`
+# Uses :func:`cana.graphs.canalizing_map.simplify_canalizing_map`
 # (same as ``BooleanNetwork.dynamics_canalization_map``).
 
 

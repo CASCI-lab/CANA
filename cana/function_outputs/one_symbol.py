@@ -6,7 +6,7 @@ strings over ``{0,1,2}`` (``2`` = don't-care).  No wrapper class.
 
 This is the public representation of prime covers for
 :class:`~cana.function_outputs.BooleanFunction`.  Named ``PrimeDict`` cubes
-remain algorithm-internal inside :mod:`cana.primes`; convert at the boundary
+remain algorithm-internal inside :mod:`cana.one_symbol`; convert at the boundary
 with :func:`primes_to_one_symbol` /
 :func:`one_symbol_to_primes`.
 """
@@ -92,7 +92,7 @@ def one_symbol_to_bit_lut(
         polarity conflicts or incomplete coverage of the ``2**k`` rows.
         Incomplete covers are not filled with a default output value.
     """
-    import cana.canalization.cboolean_canalization as cBCanalization
+    import cana.one_symbol.cquine_mccluskey as cBCanalization
 
     refuse_dense_lut_k(k, via="one_symbol_to_bit_lut")
     lut = BitLut(k)
@@ -122,7 +122,7 @@ def one_symbol_to_bit_lut(
 
 def bit_lut_to_one_symbol(bit_lut: BitLut) -> OneSymbolSchemata:
     """Run Quine-McCluskey on ``bit_lut``; return one-symbol schemata."""
-    import cana.canalization.cboolean_canalization as cBCanalization
+    import cana.one_symbol.cquine_mccluskey as cBCanalization
 
     k = bit_lut.k
     schemata = {}  # type: OneSymbolSchemata
@@ -226,7 +226,7 @@ def positional_expression_to_one_symbol(
         positional_expression_to_bit_lut,
         positional_names,
     )
-    from cana.primes.cascade import on_off_primes_from_expression
+    from cana.one_symbol.cascade import on_off_primes_from_expression
 
     result = on_off_primes_from_expression(expr)
     if result.ok and result.on_primes is not None and result.off_primes is not None:

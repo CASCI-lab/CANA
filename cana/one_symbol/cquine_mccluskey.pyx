@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-(Cythonized) Boolean Canalization
-=====================
+(Cythonized) Quine–McCluskey
+===========================
 
-Functions to compute the Quine-McCluskey algorithm in cython for increaed computation speed.
+Functions to compute the Quine-McCluskey algorithm in cython for increased
+computation speed.  Part of :mod:`cana.one_symbol`.
 
 """
 #   Copyright (C) 2021 by
