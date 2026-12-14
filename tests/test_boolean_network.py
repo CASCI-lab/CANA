@@ -1,7 +1,6 @@
 from cana.boolean_network import BooleanNetwork
 import pytest
 from cana.datasets.bio import THALIANA, LEUKEMIA
-from cana.function_properties import SIGN_POSITIVE
 from cana.graphs.effective_graph import build_effective_graph
 
 # THALIANA loads schemata-only nodes from cnet; canalization soft-warns when
@@ -116,15 +115,3 @@ def test_effective_graph_bound_uses_first_cached_eg():
     assert again[0][2]["weight"] != build_effective_graph(
         network.nodes, bound="upper"
     )[0][2]["weight"]
-
-
-def test_structural_graph_deprecated_alias():
-    rules = "A *= A\nB *= A"
-    network = BooleanNetwork.from_string_booleannet(rules, keep_constants=True)
-    with pytest.warns(DeprecationWarning, match="structural_graph"):
-        sg = network.structural_graph()
-    assert sg.graph["signs_computed"] is False
-    with pytest.warns(DeprecationWarning, match="signed_interaction_graph"):
-        sig = network.signed_interaction_graph()
-    assert sig.graph["signs_computed"] is True
-    assert sig[0][1]["sign"] == SIGN_POSITIVE

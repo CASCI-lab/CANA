@@ -1,11 +1,10 @@
+# -*- coding: utf-8 -*-
+"""Two-symbol symmetry checks against prime implicants."""
 import math
 
 import helpers.helper as helper
 
 from cana.boolean_node import BooleanNode
-from cana.one_symbol.quine_mccluskey import *  # WARNING: some functions here differ from the file below!
-from cana.one_symbol.cquine_mccluskey import *
-from cana.cutils import outputs_to_binstates_of_given_type
 
 # WARNING: ignoring detection of same-symbol symmetry for now. Complicating issues.
 

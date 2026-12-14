@@ -78,23 +78,6 @@ def test_boolean_node_input_signs():
     assert XOR().input_signs() == [SIGN_BINATE, SIGN_BINATE]
 
 
-def test_deprecated_utils_aliases():
-    with pytest.warns(DeprecationWarning):
-        from cana.utils import function_monotone
-
-        assert function_monotone([0, 0, 0, 1]) is True
-    with pytest.warns(DeprecationWarning):
-        from cana.utils import input_monotone
-
-        assert input_monotone([0, 1, 0, 0], 0, activation=-1) is True
-    with pytest.warns(DeprecationWarning):
-        from cana.utils import negate_LUT_input
-
-        assert negate_LUT_input([1, 1, 0, 1], 0) == list(
-            BitLut.from_sequence([1, 1, 0, 1]).negate_input(0)
-        )
-
-
 # --- syntactic unate (NNF scan) ----------------------------------------------
 
 

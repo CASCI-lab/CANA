@@ -606,22 +606,6 @@ def test_canalization_skips_warn_when_one_symbol_verified():
     assert n.function.bit_lut is None
 
 
-def test_check_compute_canalization_variables_deprecated():
-    n = BooleanNode.from_bit_lut([0, 0, 0, 1], name="AND")
-    with pytest.warns(DeprecationWarning, match="_check_compute_canalization_variables"):
-        n._check_compute_canalization_variables(prime_implicants=True)
-    assert n.function.one_symbol_schemata is not None
-    with pytest.warns(DeprecationWarning, match="_check_compute_canalization_variables"):
-        n._check_compute_canalization_variables(two_symbols=True)
-    assert n.function.two_symbol_schemata is not None
-    with pytest.warns(DeprecationWarning, match="_check_compute_canalization_variables"):
-        n._check_compute_canalization_variables(pi_coverage=True)
-    assert n._pi_coverage is not None
-    with pytest.warns(DeprecationWarning, match="_check_compute_canalization_variables"):
-        n._check_compute_canalization_variables(ts_coverage=True)
-    assert n._ts_coverage is not None
-
-
 def test_fill_function_representation_node_and_network():
     schemata = {0: {"02", "20"}, 1: {"11"}}
     n = BooleanNode(

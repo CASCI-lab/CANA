@@ -341,11 +341,19 @@ def test_empty_inputs_implies_constant_not_converse():
     assert N3.Nconstants == 0
 
 
-BBM_023 = (
-    Path(__file__).resolve().parents[2]
-    / "BBM"
-    / "models"
-    / "[id-023]__[var-9]__[in-1]__[MAMMALIAN-CELL-CYCLE-2006]"
+# Workspace root (.../CANA) sits three levels above tests/io/.
+_WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
+_BBM_023_NAME = "[id-023]__[var-9]__[in-1]__[MAMMALIAN-CELL-CYCLE-2006]"
+BBM_023 = next(
+    (
+        root / _BBM_023_NAME
+        for root in (
+            _WORKSPACE_ROOT / "BBM" / "models",
+            _WORKSPACE_ROOT / "biodivine-boolean-models" / "models",
+        )
+        if (root / _BBM_023_NAME).is_dir()
+    ),
+    _WORKSPACE_ROOT / "biodivine-boolean-models" / "models" / _BBM_023_NAME,
 )
 
 

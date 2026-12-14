@@ -22,17 +22,38 @@ def test_primes_cascade_shim():
     assert old_fn is new_fn
 
 
+def _import_canalization_shim(module_name: str):
+    """Import a deprecated canalization submodule; return (module, warning texts).
+
+    Importing any ``cana.canalization.*`` submodule also runs the package
+    ``__init__`` once, which emits its own DeprecationWarning. Capture both.
+    """
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always", DeprecationWarning)
+        module = __import__(module_name, fromlist=["*"])
+    texts = [
+        str(w.message)
+        for w in caught
+        if issubclass(w.category, DeprecationWarning)
+    ]
+    return module, texts
+
+
 def test_cboolean_shim_points_at_cquine():
-    with pytest.warns(DeprecationWarning, match=r"cboolean_canalization"):
-        import cana.canalization.cboolean_canalization as old
+    old, texts = _import_canalization_shim(
+        "cana.canalization.cboolean_canalization"
+    )
+    assert any("cboolean_canalization" in t for t in texts)
     import cana.one_symbol.cquine_mccluskey as new
 
     assert old.find_implicants_qm is new.find_implicants_qm
 
 
 def test_boolean_canalization_shim_and_ts_reexport():
-    with pytest.warns(DeprecationWarning, match=r"boolean_canalization"):
-        import cana.canalization.boolean_canalization as old
+    old, texts = _import_canalization_shim(
+        "cana.canalization.boolean_canalization"
+    )
+    assert any("boolean_canalization" in t for t in texts)
     from cana.one_symbol.quine_mccluskey import find_implicants_qmOLD
     from cana.two_symbol import find_two_symbols_v2
 
@@ -41,33 +62,37 @@ def test_boolean_canalization_shim_and_ts_reexport():
 
 
 def test_two_symbol_shim():
-    with pytest.warns(DeprecationWarning, match=r"cana\.canalization\.two_symbol"):
-        from cana.canalization.two_symbol import find_two_symbols
+    old, texts = _import_canalization_shim("cana.canalization.two_symbol")
+    assert any("cana.canalization.two_symbol" in t for t in texts)
     from cana.two_symbol import find_two_symbols as new_fn
 
-    assert find_two_symbols is new_fn
+    assert old.find_two_symbols is new_fn
 
 
 def test_canalizing_map_shims():
-    with pytest.warns(DeprecationWarning, match=r"canalizing_map"):
-        from cana.canalization.canalizing_map import build_canalizing_map as old_build
+    old_build_mod, texts = _import_canalization_shim(
+        "cana.canalization.canalizing_map"
+    )
+    assert any("canalizing_map" in t for t in texts)
     from cana.graphs.canalizing_map import build_canalizing_map as new_build
 
-    assert old_build is new_build
+    assert old_build_mod.build_canalizing_map is new_build
 
-    with pytest.warns(DeprecationWarning, match=r"cm_simplify"):
-        from cana.canalization.cm_simplify import simplify_canalizing_map as old_simp
+    old_simp_mod, texts = _import_canalization_shim(
+        "cana.canalization.cm_simplify"
+    )
+    assert any("cm_simplify" in t for t in texts)
     from cana.graphs.canalizing_map.simplify import (
         simplify_canalizing_map as new_simp,
     )
 
-    assert old_simp is new_simp
+    assert old_simp_mod.simplify_canalizing_map is new_simp
 
-    with pytest.warns(DeprecationWarning, match=r"cm_lut"):
-        from cana.canalization.cm_lut import lut_from_canalizing_map as old_lut
+    old_lut_mod, texts = _import_canalization_shim("cana.canalization.cm_lut")
+    assert any("cm_lut" in t for t in texts)
     from cana.graphs.canalizing_map.lut import lut_from_canalizing_map as new_lut
 
-    assert old_lut is new_lut
+    assert old_lut_mod.lut_from_canalizing_map is new_lut
 
 
 def test_canalization_package_warns():

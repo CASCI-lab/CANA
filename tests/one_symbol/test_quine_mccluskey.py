@@ -1,14 +1,19 @@
 # -*- coding: utf-8 -*-
-#
-# Tests for ``boolean_canalization.py``
-# These tests were hand calculated by Luis M. Rocha and implemented by Rion B. Correia.
-# Checks were made with the online tool: http://www.mathematik.uni-marburg.de/~thormae/lectures/ti1/code/qmc/
-#
-from cana.one_symbol.quine_mccluskey import *
-from cana.one_symbol.cquine_mccluskey import *
+"""Hand-checked Quine–McCluskey and two-symbol schemata.
+
+Originally calculated by Luis M. Rocha and implemented by Rion B. Correia.
+Checks were made with:
+http://www.mathematik.uni-marburg.de/~thormae/lectures/ti1/code/qmc/
+"""
+from cana.one_symbol.cquine_mccluskey import find_implicants_qm
 from cana.two_symbol import find_two_symbols_v2
 from cana.cutils import outputs_to_binstates_of_given_type
-from helper import *
+from helper import (
+    enumerateImplicants,
+    expandPi,
+    randNode,
+    reorderTwoSymbolOutput,
+)
 
 def test_AND():
     """Test Canalization - AND (k=2, outputs=[0,0,0,1])"""
