@@ -2,8 +2,8 @@
 # BBM id-243 — Dynamics Canalization Map (DCM) build timing
 #
 # Load the Rheumatoid Arthritis multi-cellular model (853 nodes) and build
-# the network DCM via ``BooleanNetwork.dynamics_canalization_map``.
-# Report wall time for load and DCM construction, plus graph size stats.
+# the network DCM (same steps as ``BooleanNetwork.dynamics_canalization_map``).
+# Report wall time for load and DCM stages (per-node CM, compose, simplify).
 #
 # Output tees to ``high_symmetry/logs/bbm_243_dcm_build.log``.
 
@@ -13,6 +13,8 @@ from __future__ import annotations
 import sys
 import time
 from pathlib import Path
+
+import networkx as nx
 
 # Allow ``python notebooks/bbm_243_dcm_build.py`` from any cwd.
 _NOTEBOOK_DIR = Path(__file__).resolve().parent
@@ -33,6 +35,9 @@ from high_symmetry.paths import (
 ensure_cana_on_path()
 
 from cana.boolean_network import BooleanNetwork  # noqa: E402
+from cana.graphs.canalizing_map.simplify import (  # noqa: E402
+    simplify_canalizing_map,
+)
 
 # ---------------------------------------------------------------------------
 # Config
@@ -98,21 +103,58 @@ def main() -> int:
         t_load = time.perf_counter() - t_load0
         log.info(f"loaded Nnodes={N.Nnodes} in {t_load:.3f}s")
 
+        # Same pipeline as BooleanNetwork.dynamics_canalization_map, timed.
         t_dcm0 = time.perf_counter()
-        DCM = N.dynamics_canalization_map(
-            simplify=SIMPLIFY,
-            builder=BUILDER,
-            remove_isolates=REMOVE_ISOLATES,
-        )
-        t_dcm = time.perf_counter() - t_dcm0
 
+        t0 = time.perf_counter()
+        CMs = []
+        for node in N.nodes:
+            if N.keep_constants or not node.constant:
+                CMs.append(node.canalizing_map(builder=BUILDER))
+        t_cm = time.perf_counter() - t0
+
+        t0 = time.perf_counter()
+        DCM = nx.compose_all(CMs)
+        DCM.name = "DCM: %s" % (N.name,)
+        t_compose = time.perf_counter() - t0
+        n_pre = DCM.number_of_nodes()
+        e_pre = DCM.number_of_edges()
+
+        t_simplify = 0.0
+        if SIMPLIFY:
+            t0 = time.perf_counter()
+            simplify_canalizing_map(
+                DCM, copy=False, remove_isolates=REMOVE_ISOLATES
+            )
+            t_simplify = time.perf_counter() - t0
+        elif REMOVE_ISOLATES:
+            t0 = time.perf_counter()
+            DCM.remove_nodes_from(list(nx.isolates(DCM)))
+            t_simplify = time.perf_counter() - t0
+
+        t_dcm = time.perf_counter() - t_dcm0
         n_nodes = DCM.number_of_nodes()
         n_edges = DCM.number_of_edges()
+
         log.info(
             f"DCM built in {t_dcm:.3f}s  "
             f"nodes={n_nodes} edges={n_edges} name={DCM.name!r}"
         )
-        log.info(f"total_wall={t_load + t_dcm:.3f}s  (load={t_load:.3f}s + dcm={t_dcm:.3f}s)")
+        log.info(
+            f"  stage per_node_cm={t_cm:.3f}s  "
+            f"(two-symbol schemata + CM graph build)"
+        )
+        log.info(
+            f"  stage compose={t_compose:.3f}s  "
+            f"pre_simplify nodes={n_pre} edges={e_pre}"
+        )
+        simp_label = "simplify" if SIMPLIFY else "remove_isolates"
+        pct = f"  ({100.0 * t_simplify / t_dcm:.1f}% of DCM time)" if t_dcm > 0 else ""
+        log.info(f"  stage {simp_label}={t_simplify:.3f}s{pct}")
+        log.info(
+            f"total_wall={t_load + t_dcm:.3f}s  "
+            f"(load={t_load:.3f}s + dcm={t_dcm:.3f}s)"
+        )
         log.info(f"wrote {LOG_PATH}")
         return 0
     finally:

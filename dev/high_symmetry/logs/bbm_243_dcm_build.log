@@ -1,6 +1,9 @@
 model=/home/kyuhyongpark/CANA/biodivine-boolean-models/models/[id-243]__[var-853]__[in-223]__[RHEUMATOID-ARTHRITIS-MULTI-CELLULAR]/model.bnet
 dcm_kwargs simplify=True builder='legacy' remove_isolates=True
 loaded Nnodes=1076 in 0.103s
-DCM built in 8.682s  nodes=2750 edges=4662 name='DCM: BBM-243-RA'
-total_wall=8.785s  (load=0.103s + dcm=8.682s)
+DCM built in 8.801s  nodes=2750 edges=4662 name='DCM: BBM-243-RA'
+  stage per_node_cm=0.327s  (two-symbol schemata + CM graph build)
+  stage compose=0.020s  pre_simplify nodes=4862 edges=6774
+  stage simplify=8.453s  (96.0% of DCM time)
+total_wall=8.904s  (load=0.103s + dcm=8.801s)
 wrote /home/kyuhyongpark/CANA/CANA/dev/high_symmetry/logs/bbm_243_dcm_build.log
